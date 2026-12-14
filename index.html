@@ -170,12 +170,20 @@ async function loadAdminStats(){
  ];
 
  for(const [table, elementId] of tables){
+  const element = document.getElementById(elementId);
+  element.textContent = "Loading...";
+
   const {count,error} = await db
    .from(table)
    .select("*", {count:"exact",head:true});
 
-  document.getElementById(elementId).textContent =
-   error ? "Unavailable" : count;
+  if(error){
+   console.error("Error reading " + table + ":", error);
+   element.textContent = "Error";
+   element.title = error.message;
+  }else{
+   element.textContent = count ?? 0;
+  }
  }
 }
 
