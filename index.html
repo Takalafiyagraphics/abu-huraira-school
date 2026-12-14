@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abu Huraira School Management System</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#183326}
+button,input{font:inherit}
+.hidden{display:none!important}
+header{background:#14532d;color:white;padding:20px}
+.brand{font-size:19px;font-weight:bold}
+header small{display:block;margin-top:6px;color:#d1fae5}
+main{max-width:1100px;margin:35px auto;padding:15px}
+.login-card{max-width:430px;margin:45px auto;background:white;padding:30px;border-radius:16px;box-shadow:0 5px 25px #00000012}
+h2{margin-top:0}
+label{display:block;margin:15px 0 7px;font-weight:bold}
+input{width:100%;padding:13px;border:1px solid #ccd8cf;border-radius:8px}
+button{border:0;background:#15803d;color:white;padding:13px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.6}
+.primary{width:100%;margin-top:20px}
+.message{margin-top:15px;font-size:14px;line-height:1.5}
+.error{color:#b91c1c}
+.success{color:#15803d}
+.dashboard{display:grid;grid-template-columns:220px 1fr;gap:20px}
+.sidebar,.panel,.stat{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 15px #00000008}
+.sidebar button{display:block;width:100%;text-align:left;margin:10px 0;background:#f0f7f1;color:#14532d}
+.sidebar button:hover{background:#dcfce7}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
+.stat strong{display:block;font-size:28px;color:#15803d;margin-top:10px}
+.muted{color:#64748b;font-size:14px}
+.logout{background:#b91c1c}
+@media(max-width:700px){
+ .dashboard{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ main{margin:15px auto}
+ .login-card{margin:25px auto;padding:22px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="brand">ABU HURAIRA NURSERY AND PRIMARY SCHOOL</div>
+ <small>School Management System</small>
+</header>
+
+<main>
+<section id="loginSection" class="login-card">
+ <h2>Welcome Back</h2>
+ <p class="muted">Sign in to your school account.</p>
+
+ <form id="loginForm">
+  <label for="email">Email Address</label>
+  <input id="email" type="email" required placeholder="Enter your email">
+
+  <label for="password">Password</label>
+  <input id="password" type="password" required placeholder="Enter your password">
+
+  <button class="primary" id="loginButton" type="submit">Sign In</button>
+ </form>
+ <div id="loginMessage" class="message" role="status"></div>
+</section>
+
+<section id="dashboardSection" class="hidden">
+ <div class="dashboard">
+  <aside class="sidebar">
+   <h3>School Menu</h3>
+   <button type="button">Dashboard</button>
+   <button type="button" disabled>Students — Coming soon</button>
+   <button type="button" disabled>Teachers — Coming soon</button>
+   <button type="button" disabled>Admissions — Coming soon</button>
+   <button type="button" disabled>Timetable — Coming soon</button>
+   <button type="button" disabled>Payroll — Coming soon</button>
+   <button type="button" disabled>Analytics — Coming soon</button>
+   <button type="button" class="logout" id="logoutButton">Log Out</button>
+  </aside>
+
+  <div>
+   <div class="panel topline">
+    <div>
+     <h2>School Dashboard</h2>
+     <p class="muted" id="welcomeText">Welcome</p>
+    </div>
+    <span id="roleText"></span>
+   </div>
+
+   <div id="adminStats" class="stats hidden">
+    <div class="stat">Students<strong id="studentCount">—</strong></div>
+    <div class="stat">Teachers / Staff<strong id="staffCount">—</strong></div>
+    <div class="stat">Classes<strong id="classCount">—</strong></div>
+   </div>
+
+   <div class="panel">
+    <h3>Welcome to Abu Huraira School</h3>
+    <p class="muted" id="dashboardInfo">
+     Your account is connected. School modules will be added step by step.
+    </p>
+    <div id="dashboardMessage" class="message"></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<script>
+// STEP 1: Add your Supabase connection details here.
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+// Do not use your Supabase secret or service_role key here.
+const db = supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const dashboardSection = document.getElementById("dashboardSection");
+const loginMessage = document.getElementById("loginMessage");
+
+function showMessage(element, message, type="error"){
+ element.textContent = message;
+ element.className = "message " + type;
+}
+
+async function openDashboard(user){
+ const {data: profile, error} = await db
+  .from("profiles")
+  .select("full_name, role, status")
+  .eq("id", user.id)
+  .maybeSingle();
+
+ if(error) throw error;
+
+ if(!profile){
+  throw new Error("Your school profile was not found. Contact the school administrator.");
+ }
+
+ if(profile.status !== "active"){
+  throw new Error("Your account is inactive. Contact the school administrator.");
+ }
+
+ loginSection.classList.add("hidden");
+ dashboardSection.classList.remove("hidden");
+
+ document.getElementById("welcomeText").textContent =
+  "Welcome, " + profile.full_name;
+
+ document.getElementById("roleText").textContent =
+  profile.role.replace("_"," ").toUpperCase();
+
+ const stats = document.getElementById("adminStats");
+ stats.classList.toggle("hidden", profile.role !== "admin");
+
+ if(profile.role === "admin"){
+  await loadAdminStats();
+ }
+}
+
+async function loadAdminStats(){
+ const tables = [
+  ["students","studentCount"],
+  ["staff","staffCount"],
+  ["classes","classCount"]
+ ];
+
+ for(const [table, elementId] of tables){
+  const {count,error} = await db
+   .from(table)
+   .select("*", {count:"exact",head:true});
+
+  document.getElementById(elementId).textContent =
+   error ? "Unavailable" : count;
+ }
+}
+
+document.getElementById("loginForm").addEventListener("submit",
+ async function(event){
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "Signing in...";
+  loginMessage.textContent = "";
+
+  try{
+   const email = document.getElementById("email").value.trim();
+   const password = document.getElementById("password").value;
+
+   const {data,error} = await db.auth.signInWithPassword({
+    email,password
+   });
+
+   if(error) throw error;
+
+   await openDashboard(data.user);
+
+  }catch(error){
+   showMessage(loginMessage,error.message);
+   await db.auth.signOut();
+  }finally{
+   button.disabled = false;
+   button.textContent = "Sign In";
+  }
+});
+
+document.getElementById("logoutButton").addEventListener("click",
+ async function(){
+  const {error} = await db.auth.signOut();
+  if(error){
+   alert(error.message);
+   return;
+  }
+  dashboardSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  document.getElementById("loginForm").reset();
+  loginMessage.textContent = "";
+ });
+
+async function checkExistingSession(){
+ const {data,error} = await db.auth.getSession();
+
+ if(error) return;
+
+ if(data.session){
+  try{
+   await openDashboard(data.session.user);
+  }catch(error){
+   await db.auth.signOut();
+   showMessage(loginMessage,error.message);
+  }
+ }
+}
+
+if(
+ SUPABASE_URL.includes("https://tqvuhfrtplxxbovneino.supabase.co/") ||
+ SUPABASE_PUBLISHABLE_KEY.includes("sb_publishable_E3Op-Ehm1FKfJiB5dD-cXg_fv2327uu")
+){
+ showMessage(loginMessage,"Website connection details have not been configured yet.");
+}else{
+ checkExistingSession();
+}
+</script>
+</body>
+</html>
