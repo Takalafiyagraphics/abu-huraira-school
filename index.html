@@ -1,231 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abu Huraira School Management System</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#183326}
-button,input,select{font:inherit}
-.hidden{display:none!important}
-header{background:#14532d;color:white;padding:20px}
-.brand{font-size:19px;font-weight:bold}
-header small{display:block;margin-top:6px;color:#d1fae5}
-main{max-width:1100px;margin:35px auto;padding:15px}
-.login-card{max-width:430px;margin:45px auto;background:white;padding:30px;border-radius:16px;box-shadow:0 5px 25px #00000012}
-h2{margin-top:0}
-label{display:block;margin:15px 0 7px;font-weight:bold}
-input,select{width:100%;padding:13px;border:1px solid #ccd8cf;border-radius:8px;background:white}
-button{border:0;background:#15803d;color:white;padding:13px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
-button:disabled{opacity:.6;cursor:not-allowed}
-.primary{width:100%;margin-top:20px}
-.message{margin-top:15px;font-size:14px;line-height:1.5}
-.error{color:#b91c1c}.success{color:#15803d}
-.dashboard{display:grid;grid-template-columns:220px 1fr;gap:20px}
-.sidebar,.panel,.stat{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 15px #00000008}
-.sidebar button{display:block;width:100%;text-align:left;margin:10px 0;background:#f0f7f1;color:#14532d}
-.sidebar button:hover,.sidebar button.active{background:#dcfce7}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
-.stat strong{display:block;font-size:28px;color:#15803d;margin-top:10px}
-.muted{color:#64748b;font-size:14px}
-.logout{background:#b91c1c!important;color:white!important}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.form-actions button{margin-top:0}
-.secondary{background:#64748b}
-.table-wrap{overflow-x:auto;margin-top:18px}
-table{width:100%;border-collapse:collapse;min-width:420px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #e2e8f0}
-th{background:#f8fafc}
-.action-btn{padding:8px 11px;margin:2px;font-size:13px}
-.delete-btn{background:#b91c1c}
-@media(max-width:700px){.dashboard{grid-template-columns:1fr}.stats{grid-template-columns:1fr}main{margin:15px auto}.login-card{margin:25px auto;padding:22px}.form-grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
- <div class="brand">ABU HURAIRA NURSERY AND PRIMARY SCHOOL</div>
- <small>School Management System</small>
-</header>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#183326}button,input,select,textarea{font:inherit}.hidden{display:none!important}header{background:#14532d;color:white;padding:20px}.brand{font-size:19px;font-weight:bold}header small{display:block;margin-top:6px;color:#d1fae5}main{max-width:1200px;margin:35px auto;padding:15px}.login-card{max-width:430px;margin:45px auto;background:white;padding:30px;border-radius:16px;box-shadow:0 5px 25px #00000012}h2{margin-top:0}label{display:block;margin:15px 0 7px;font-weight:bold}input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8cf;border-radius:8px;background:white}button{border:0;background:#15803d;color:white;padding:12px 16px;border-radius:8px;cursor:pointer;font-weight:bold}button:disabled{opacity:.6;cursor:not-allowed}.primary{width:100%;margin-top:20px}.message{margin-top:15px;font-size:14px;line-height:1.5}.error{color:#b91c1c}.success{color:#15803d}.dashboard{display:grid;grid-template-columns:220px 1fr;gap:20px}.sidebar,.panel,.stat{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 15px #00000008}.sidebar button{display:block;width:100%;text-align:left;margin:10px 0;background:#f0f7f1;color:#14532d}.sidebar button:hover,.sidebar button.active{background:#dcfce7}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.stat strong{display:block;font-size:28px;color:#15803d;margin-top:10px}.muted{color:#64748b;font-size:14px}.logout{background:#b91c1c!important;color:white!important}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.form-actions button{margin-top:0}.secondary{background:#64748b}.table-wrap{overflow-x:auto;margin-top:18px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:11px;border-bottom:1px solid #e2e8f0}th{background:#f8fafc}.action-btn{padding:7px 10px;margin:2px;font-size:13px}.delete-btn{background:#b91c1c}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#e2e8f0;color:#14532d}.tabs button.active{background:#15803d;color:white}.note{background:#f0fdf4;border:1px solid #bbf7d0;padding:12px;border-radius:8px;font-size:14px;line-height:1.5}.warning{background:#fff7ed;border:1px solid #fed7aa;padding:12px;border-radius:8px;font-size:14px;line-height:1.5}.file-input{padding:10px}.small{font-size:13px}.preview-good{color:#15803d}.preview-bad{color:#b91c1c}
+@media(max-width:750px){.dashboard{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}main{margin:15px auto}.login-card{margin:25px auto;padding:22px}}
+</style></head><body>
+<header><div class="brand">ABU HURAIRA NURSERY AND PRIMARY SCHOOL</div><small>School Management System</small></header>
 <main>
-<section id="loginSection" class="login-card">
- <h2>Welcome Back</h2><p class="muted">Sign in to your school account.</p>
- <form id="loginForm">
-  <label for="email">Email Address</label><input id="email" type="email" required placeholder="Enter your email">
-  <label for="password">Password</label><input id="password" type="password" required placeholder="Enter your password">
-  <button class="primary" id="loginButton" type="submit">Sign In</button>
- </form>
- <div id="loginMessage" class="message" role="status"></div>
-</section>
-<section id="dashboardSection" class="hidden">
- <div class="dashboard">
-  <aside class="sidebar">
-   <h3>School Menu</h3>
-   <button type="button" id="dashboardNav" class="active">Dashboard</button>
-   <button type="button" id="classesNav">Classes</button>
-   <button type="button" disabled>Students — Coming soon</button>
-   <button type="button" disabled>Teachers — Coming soon</button>
-   <button type="button" disabled>Admissions — Coming soon</button>
-   <button type="button" disabled>Timetable — Coming soon</button>
-   <button type="button" disabled>Payroll — Coming soon</button>
-   <button type="button" disabled>Analytics — Coming soon</button>
-   <button type="button" class="logout" id="logoutButton">Log Out</button>
-  </aside>
-  <div>
-   <section id="dashboardView">
-    <div class="panel topline"><div><h2>School Dashboard</h2><p class="muted" id="welcomeText">Welcome</p></div><span id="roleText"></span></div>
-    <div id="adminStats" class="stats hidden">
-     <div class="stat">Students<strong id="studentCount">—</strong></div>
-     <div class="stat">Teachers / Staff<strong id="staffCount">—</strong></div>
-     <div class="stat">Classes<strong id="classCount">—</strong></div>
-    </div>
-    <div class="panel"><h3>Welcome to Abu Huraira School</h3><p class="muted" id="dashboardInfo">Your account is connected. School modules will be added step by step.</p><div id="dashboardMessage" class="message"></div></div>
-   </section>
-   <section id="classesView" class="hidden">
-    <div class="panel">
-     <h2>Manage Classes</h2>
-     <p class="muted">Add and manage the classes offered by the school.</p>
-     <form id="classForm">
-      <input type="hidden" id="classId">
-      <div class="form-grid">
-       <div><label for="className">Class name</label><input id="className" required maxlength="80" placeholder="e.g. Nursery 1"></div>
-       <div><label for="classLevel">Class level</label><select id="classLevel"><option value="Nursery">Nursery</option><option value="Primary">Primary</option></select></div>
-      </div>
-      <div class="form-actions"><button id="saveClassButton" type="submit">Add Class</button><button id="cancelEditButton" class="secondary hidden" type="button">Cancel Edit</button></div>
-     </form>
-     <div id="classMessage" class="message" role="status"></div>
-    </div>
-    <div class="panel" style="margin-top:18px">
-     <div class="topline"><h3>Registered Classes</h3><button type="button" id="refreshClassesButton" class="secondary">Refresh</button></div>
-     <div class="table-wrap"><table><thead><tr><th>Class name</th><th>Level</th><th>Actions</th></tr></thead><tbody id="classesTableBody"><tr><td colspan="3">Loading classes...</td></tr></tbody></table></div>
-    </div>
-   </section>
-  </div>
- </div>
-</section>
+<section id="loginSection" class="login-card"><h2>Welcome Back</h2><p class="muted">Sign in to your school account.</p><form id="loginForm"><label for="email">Email Address</label><input id="email" type="email" required placeholder="Enter your email"><label for="password">Password</label><input id="password" type="password" required placeholder="Enter your password"><button class="primary" id="loginButton" type="submit">Sign In</button></form><div id="loginMessage" class="message" role="status"></div></section>
+<section id="dashboardSection" class="hidden"><div class="dashboard">
+<aside class="sidebar"><h3>School Menu</h3><button type="button" id="dashboardNav" class="active">Dashboard</button><button type="button" id="classesNav">Classes</button><button type="button" id="studentsNav">Students</button><button type="button" disabled>Teachers — Coming soon</button><button type="button" disabled>Admissions — Coming soon</button><button type="button" disabled>Timetable — Coming soon</button><button type="button" disabled>Payroll — Coming soon</button><button type="button" disabled>Analytics — Coming soon</button><button type="button" class="logout" id="logoutButton">Log Out</button></aside>
+<div>
+<section id="dashboardView"><div class="panel topline"><div><h2>School Dashboard</h2><p class="muted" id="welcomeText">Welcome</p></div><span id="roleText"></span></div><div id="adminStats" class="stats hidden"><div class="stat">Students<strong id="studentCount">—</strong></div><div class="stat">Teachers / Staff<strong id="staffCount">—</strong></div><div class="stat">Classes<strong id="classCount">—</strong></div></div><div class="panel"><h3>Welcome to Abu Huraira School</h3><p class="muted">Manage your school records from the menu. More modules will be added step by step.</p><div id="dashboardMessage" class="message"></div></div></section>
+<section id="classesView" class="hidden"><div class="panel"><h2>Manage Classes</h2><p class="muted">Add and manage the classes offered by the school.</p><form id="classForm"><input type="hidden" id="classId"><div class="form-grid"><div><label for="className">Class name</label><input id="className" required maxlength="80" placeholder="e.g. Nursery 1"></div><div><label for="classLevel">Class level</label><select id="classLevel"><option value="Nursery">Nursery</option><option value="Primary">Primary</option></select></div></div><div class="form-actions"><button id="saveClassButton" type="submit">Add Class</button><button id="cancelEditButton" class="secondary hidden" type="button">Cancel Edit</button></div></form><div id="classMessage" class="message" role="status"></div></div><div class="panel" style="margin-top:18px"><div class="topline"><h3>Registered Classes</h3><button type="button" id="refreshClassesButton" class="secondary">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Class name</th><th>Level</th><th>Actions</th></tr></thead><tbody id="classesTableBody"><tr><td colspan="3">Loading classes...</td></tr></tbody></table></div></div></section>
+<section id="studentsView" class="hidden">
+<div class="panel"><div class="topline"><div><h2>Student Management</h2><p class="muted">Register students individually or import many students from Excel or CSV.</p></div><button type="button" class="secondary" id="refreshStudentsButton">Refresh Students</button></div>
+<div class="tabs"><button type="button" id="singleTab" class="active">Register One Student</button><button type="button" id="bulkTab">Bulk Upload (Excel / CSV)</button><button type="button" id="listTab">Student List</button><button type="button" id="masterTab">Print Master List</button></div>
+<div id="singleStudentPanel"><form id="studentForm"><input type="hidden" id="studentId"><div class="form-grid"><div><label for="firstName">First name *</label><input id="firstName" required maxlength="80"></div><div><label for="middleName">Middle name</label><input id="middleName" maxlength="80"></div><div><label for="lastName">Last name *</label><input id="lastName" required maxlength="80"></div><div><label for="gender">Gender *</label><select id="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option></select></div><div><label for="dob">Date of birth</label><input id="dob" type="date"></div><div><label for="studentClass">Class *</label><select id="studentClass" required><option value="">Select class</option></select></div><div><label for="admissionDate">Admission date *</label><input id="admissionDate" type="date" required></div><div><label for="studentStatus">Status</label><select id="studentStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div></div><label for="studentAddress">Home address</label><textarea id="studentAddress" rows="2" placeholder="Student home address"></textarea><div class="form-actions"><button id="saveStudentButton" type="submit">Register Student</button><button type="button" id="cancelStudentEdit" class="secondary hidden">Cancel Edit</button></div></form><div id="studentMessage" class="message" role="status"></div></div>
+<div id="bulkStudentPanel" class="hidden"><div class="note"><b>How bulk upload works:</b> Download either template, enter the students' details, upload the completed file, check the preview, and import the valid rows. The class names in the file must already exist under the Classes menu.</div><div class="form-actions"><button type="button" id="downloadExcelTemplate">Download Excel Template</button><button type="button" id="downloadCsvTemplate" class="secondary">Download CSV Template</button></div><label for="studentFile">Choose completed Excel (.xlsx) or CSV (.csv) file</label><input class="file-input" id="studentFile" type="file" accept=".xlsx,.xls,.csv"><div id="bulkMessage" class="message" role="status"></div><div id="previewArea" class="hidden"><div class="topline"><h3>Import Preview</h3><span id="previewCount" class="muted"></span></div><div class="warning small">Rows marked Invalid will not be imported. Check spelling of class names and required fields.</div><div class="table-wrap"><table><thead><tr><th>Row</th><th>Student name</th><th>Gender</th><th>Class</th><th>Admission date</th><th>Status</th></tr></thead><tbody id="previewBody"></tbody></table></div><div class="form-actions"><button type="button" id="importStudentsButton" disabled>Import Valid Students</button><button type="button" id="clearPreviewButton" class="secondary">Clear</button></div></div></div>
+<div id="studentListPanel" class="hidden"><div class="form-grid"><div><label for="studentSearch">Search students</label><input id="studentSearch" placeholder="Name or admission number"></div><div style="align-self:end"><button type="button" id="searchStudentsButton">Search</button></div></div><div class="table-wrap"><table><thead><tr><th>Admission No.</th><th>Student name</th><th>Gender</th><th>Class</th><th>Status</th><th>Actions</th></tr></thead><tbody id="studentsTableBody"><tr><td colspan="6">Open this section to load students.</td></tr></tbody></table></div><div id="listMessage" class="message"></div></div>
+<div id="masterListPanel" class="hidden"><h3>Student Master List</h3><p class="muted">Print the register for one class, a whole level, or the entire school.</p><div class="form-grid"><div><label for="masterScope">List scope</label><select id="masterScope"><option value="class">One class</option><option value="level">Whole level (Nursery or Primary)</option><option value="school">Whole school</option></select></div><div id="masterClassWrap"><label for="masterClass">Select class</label><select id="masterClass"><option value="">Select class</option></select></div><div id="masterLevelWrap" class="hidden"><label for="masterLevel">Select level</label><select id="masterLevel"><option value="Nursery">Nursery</option><option value="Primary">Primary</option></select></div></div><div class="form-actions"><button type="button" id="previewMasterList">Preview Master List</button><button type="button" id="printMasterList" class="secondary" disabled>Print Master List</button></div><div id="masterMessage" class="message" role="status"></div><div id="masterPreview" class="hidden"><div class="topline"><h3 id="masterHeading">Student Register</h3><span id="masterTotal" class="muted"></span></div><div class="table-wrap"><table><thead><tr><th>S/N</th><th>Admission No.</th><th>Student Name</th><th>Gender</th><th>Class</th><th>Status</th></tr></thead><tbody id="masterBody"></tbody></table></div></div></div>
+</div></section>
+</div></div></section>
 </main>
 <script>
-// Keep these two connection details as they are in your current working website.
-const SUPABASE_URL = "https://tqvuhfrtplxxbovneino.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_E3Op-Ehm1FKfJiB5dD-cXg_fv2327uu";
-const db = supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const loginSection=document.getElementById("loginSection");
-const dashboardSection=document.getElementById("dashboardSection");
-const loginMessage=document.getElementById("loginMessage");
-let currentProfile=null;
-function showMessage(element,message,type="error"){element.textContent=message;element.className="message "+type;}
-function showView(view){
- document.getElementById("dashboardView").classList.toggle("hidden",view!=="dashboard");
- document.getElementById("classesView").classList.toggle("hidden",view!=="classes");
- document.getElementById("dashboardNav").classList.toggle("active",view==="dashboard");
- document.getElementById("classesNav").classList.toggle("active",view==="classes");
- if(view==="classes") loadClasses();
-}
-async function openDashboard(user){
- const {data:profile,error}=await db.from("profiles").select("full_name, role, status").eq("id",user.id).maybeSingle();
- if(error) throw error;
- if(!profile) throw new Error("Your school profile was not found. Contact the school administrator.");
- if(profile.status!=="active") throw new Error("Your account is inactive. Contact the school administrator.");
- currentProfile=profile;
- loginSection.classList.add("hidden");dashboardSection.classList.remove("hidden");
- document.getElementById("welcomeText").textContent="Welcome, "+(profile.full_name||"User");
- document.getElementById("roleText").textContent=String(profile.role||"").replaceAll("_"," ").toUpperCase();
- const isAdmin=profile.role==="admin";
- document.getElementById("adminStats").classList.toggle("hidden",!isAdmin);
- document.getElementById("classesNav").classList.toggle("hidden",!isAdmin);
- if(isAdmin) await loadAdminStats();
- showView("dashboard");
-}
-async function loadAdminStats(){
- const tables=[["students","studentCount"],["staff","staffCount"],["classes","classCount"]];
- for(const [table,elementId] of tables){
-  const element=document.getElementById(elementId);element.textContent="Loading...";
-  const {count,error}=await db.from(table).select("*",{count:"exact",head:true});
-  if(error){console.error("Error reading "+table+":",error);element.textContent="Error";element.title=error.message;}
-  else{element.textContent=count??0;element.title="";}
- }
-}
-function resetClassForm(){
- document.getElementById("classForm").reset();document.getElementById("classId").value="";
- document.getElementById("saveClassButton").textContent="Add Class";
- document.getElementById("cancelEditButton").classList.add("hidden");
-}
-async function loadClasses(){
- const body=document.getElementById("classesTableBody");body.replaceChildren();
- const loading=document.createElement("tr");const loadingCell=document.createElement("td");loadingCell.colSpan=3;loadingCell.textContent="Loading classes...";loading.appendChild(loadingCell);body.appendChild(loading);
- const {data,error}=await db.from("classes").select("id,class_name,class_level,created_at").order("class_name",{ascending:true});
- body.replaceChildren();
- if(error){const row=body.insertRow();const cell=row.insertCell();cell.colSpan=3;cell.textContent="Could not load classes: "+error.message;showMessage(document.getElementById("classMessage"),error.message);return;}
- if(!data||data.length===0){const row=body.insertRow();const cell=row.insertCell();cell.colSpan=3;cell.textContent="No classes have been added yet.";}
- else{
-  for(const item of data){
-   const row=body.insertRow();row.insertCell().textContent=item.class_name;row.insertCell().textContent=item.class_level||"—";
-   const actions=row.insertCell();
-   const edit=document.createElement("button");edit.type="button";edit.className="action-btn";edit.textContent="Edit";edit.addEventListener("click",()=>editClass(item));
-   const del=document.createElement("button");del.type="button";del.className="action-btn delete-btn";del.textContent="Delete";del.addEventListener("click",()=>deleteClass(item));
-   actions.append(edit,del);
-  }
- }
- await loadAdminStats();
-}
-function editClass(item){
- document.getElementById("classId").value=item.id;
- document.getElementById("className").value=item.class_name;
- document.getElementById("classLevel").value=item.class_level||"Nursery";
- document.getElementById("saveClassButton").textContent="Save Changes";
- document.getElementById("cancelEditButton").classList.remove("hidden");
- document.getElementById("className").focus();
- showMessage(document.getElementById("classMessage"),"Editing "+item.class_name,"success");
-}
-async function deleteClass(item){
- if(!confirm("Delete "+item.class_name+"? You cannot delete a class that is already linked to student, fee or timetable records.")) return;
- const {error}=await db.from("classes").delete().eq("id",item.id);
- if(error){showMessage(document.getElementById("classMessage"),"Could not delete class: "+error.message);return;}
- showMessage(document.getElementById("classMessage"),item.class_name+" deleted successfully.","success");
- await loadClasses();
-}
-document.getElementById("classForm").addEventListener("submit",async function(event){
- event.preventDefault();
- const button=document.getElementById("saveClassButton");button.disabled=true;
- const id=document.getElementById("classId").value;
- const class_name=document.getElementById("className").value.trim();
- const class_level=document.getElementById("classLevel").value;
- try{
-  if(!class_name) throw new Error("Enter a class name.");
-  let result;
-  if(id) result=await db.from("classes").update({class_name,class_level}).eq("id",id);
-  else result=await db.from("classes").insert({class_name,class_level});
-  if(result.error) throw result.error;
-  showMessage(document.getElementById("classMessage"),id?"Class updated successfully.":"Class added successfully.","success");
-  resetClassForm();await loadClasses();
- }catch(error){showMessage(document.getElementById("classMessage"),error.message||"Could not save class.");}
- finally{button.disabled=false;button.textContent=document.getElementById("classId").value?"Save Changes":"Add Class";}
-});
-document.getElementById("cancelEditButton").addEventListener("click",function(){resetClassForm();document.getElementById("classMessage").textContent="";});
-document.getElementById("refreshClassesButton").addEventListener("click",loadClasses);
-document.getElementById("dashboardNav").addEventListener("click",()=>showView("dashboard"));
-document.getElementById("classesNav").addEventListener("click",()=>showView("classes"));
-document.getElementById("loginForm").addEventListener("submit",async function(event){
- event.preventDefault();const button=document.getElementById("loginButton");button.disabled=true;button.textContent="Signing in...";loginMessage.textContent="";
- try{
-  const email=document.getElementById("email").value.trim();const password=document.getElementById("password").value;
-  const {data,error}=await db.auth.signInWithPassword({email,password});if(error) throw error;
-  await openDashboard(data.user);
- }catch(error){showMessage(loginMessage,error.message);await db.auth.signOut();}
- finally{button.disabled=false;button.textContent="Sign In";}
-});
-document.getElementById("logoutButton").addEventListener("click",async function(){
- const {error}=await db.auth.signOut();if(error){alert(error.message);return;}
- currentProfile=null;dashboardSection.classList.add("hidden");loginSection.classList.remove("hidden");document.getElementById("loginForm").reset();loginMessage.textContent="";
-});
-async function checkExistingSession(){
- const {data,error}=await db.auth.getSession();if(error)return;
- if(data.session){try{await openDashboard(data.session.user);}catch(error){await db.auth.signOut();showMessage(loginMessage,error.message);}}
-}
-checkExistingSession();
-</script>
-</body>
-</html>
+// Keep your existing Supabase project connection details.
+const SUPABASE_URL="https://tqvuhfrtplxxbovneino.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_E3Op-Ehm1FKfJiB5dD-cXg_fv2327uu";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const loginSection=document.getElementById("loginSection"),dashboardSection=document.getElementById("dashboardSection"),loginMessage=document.getElementById("loginMessage");
+let currentProfile=null,classesCache=[],pendingImport=[];
+function showMessage(el,msg,type="error"){el.textContent=msg;el.className="message "+type;}
+function showView(view){for(const v of ["dashboard","classes","students"])document.getElementById(v+"View").classList.toggle("hidden",v!==view);for(const v of ["dashboard","classes","students"])document.getElementById(v+"Nav").classList.toggle("active",v===view);if(view==="classes")loadClasses();if(view==="students")loadStudentClasses();}
+async function openDashboard(user){const {data:profile,error}=await db.from("profiles").select("full_name, role, status").eq("id",user.id).maybeSingle();if(error)throw error;if(!profile)throw new Error("Your school profile was not found. Contact the school administrator.");if(profile.status!=="active")throw new Error("Your account is inactive. Contact the school administrator.");currentProfile=profile;loginSection.classList.add("hidden");dashboardSection.classList.remove("hidden");document.getElementById("welcomeText").textContent="Welcome, "+(profile.full_name||"User");document.getElementById("roleText").textContent=String(profile.role||"").replaceAll("_"," ").toUpperCase();const isAdmin=profile.role==="admin";document.getElementById("adminStats").classList.toggle("hidden",!isAdmin);for(const id of ["classesNav","studentsNav"])document.getElementById(id).classList.toggle("hidden",!isAdmin);if(isAdmin)await loadAdminStats();showView("dashboard");}
+async function loadAdminStats(){for(const [table,id] of [["students","studentCount"],["staff","staffCount"],["classes","classCount"]]){const el=document.getElementById(id);el.textContent="Loading...";const {count,error}=await db.from(table).select("*",{count:"exact",head:true});if(error){el.textContent="Error";el.title=error.message;console.error(error);}else{el.textContent=count??0;el.title="";}}}
+function resetClassForm(){document.getElementById("classForm").reset();document.getElementById("classId").value="";document.getElementById("saveClassButton").textContent="Add Class";document.getElementById("cancelEditButton").classList.add("hidden");}
+async function loadClasses(){const body=document.getElementById("classesTableBody");body.innerHTML="<tr><td colspan='3'>Loading classes...</td></tr>";const {data,error}=await db.from("classes").select("id,class_name,class_level,created_at").order("class_name");body.replaceChildren();if(error){const r=body.insertRow();r.insertCell().textContent="Could not load classes: "+error.message;showMessage(document.getElementById("classMessage"),error.message);return;}if(!data?.length){const r=body.insertRow();r.insertCell().textContent="No classes have been added yet.";}else data.forEach(item=>{const r=body.insertRow();r.insertCell().textContent=item.class_name;r.insertCell().textContent=item.class_level||"—";const c=r.insertCell();const e=document.createElement("button");e.className="action-btn";e.textContent="Edit";e.onclick=()=>editClass(item);const d=document.createElement("button");d.className="action-btn delete-btn";d.textContent="Delete";d.onclick=()=>deleteClass(item);c.append(e,d);});await loadAdminStats();}
+function editClass(x){document.getElementById("classId").value=x.id;document.getElementById("className").value=x.class_name;document.getElementById("classLevel").value=x.class_level||"Nursery";document.getElementById("saveClassButton").textContent="Save Changes";document.getElementById("cancelEditButton").classList.remove("hidden");}
+async function deleteClass(x){if(!confirm("Delete "+x.class_name+"? A class linked to student records cannot be deleted."))return;const {error}=await db.from("classes").delete().eq("id",x.id);if(error){showMessage(document.getElementById("classMessage"),error.message);return;}showMessage(document.getElementById("classMessage"),"Class deleted.","success");await loadClasses();}
+document.getElementById("classForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("saveClassButton");b.disabled=true;const id=document.getElementById("classId").value;try{const payload={class_name:document.getElementById("className").value.trim(),class_level:document.getElementById("classLevel").value};if(!payload.class_name)throw Error("Enter a class name.");const result=id?await db.from("classes").update(payload).eq("id",id):await db.from("classes").insert(payload);if(result.error)throw result.error;showMessage(document.getElementById("classMessage"),id?"Class updated.":"Class added.","success");resetClassForm();await loadClasses();}catch(err){showMessage(document.getElementById("classMessage"),err.message);}finally{b.disabled=false;b.textContent=document.getElementById("classId").value?"Save Changes":"Add Class";}});
+document.getElementById("cancelEditButton").onclick=()=>{resetClassForm();document.getElementById("classMessage").textContent="";};document.getElementById("refreshClassesButton").onclick=loadClasses;
+for(const [id,view] of [["dashboardNav","dashboard"],["classesNav","classes"],["studentsNav","students"]])document.getElementById(id).onclick=()=>showView(view);
+function setStudentTab(tab){for(const [id,panel] of [["singleTab","singleStudentPanel"],["bulkTab","bulkStudentPanel"],["listTab","studentListPanel"],["masterTab","masterListPanel"]]){document.getElementById(id).classList.toggle("active",id===tab);document.getElementById(panel).classList.toggle("hidden",id!==tab);}if(tab==="listTab")loadStudents();if(tab==="singleTab"||tab==="masterTab")loadStudentClasses();if(tab==="masterTab")loadMasterClassOptions();}
+document.getElementById("singleTab").onclick=()=>setStudentTab("singleTab");document.getElementById("bulkTab").onclick=()=>setStudentTab("bulkTab");document.getElementById("listTab").onclick=()=>setStudentTab("listTab");document.getElementById("masterTab").onclick=()=>setStudentTab("masterTab");
+async function loadStudentClasses(){const sel=document.getElementById("studentClass");const {data,error}=await db.from("classes").select("id,class_name,class_level").order("class_name");if(error){showMessage(document.getElementById("studentMessage"),"Could not load classes: "+error.message);return;}classesCache=data||[];sel.innerHTML='<option value="">Select class</option>';classesCache.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.class_name;sel.appendChild(o);});if(!classesCache.length)showMessage(document.getElementById("studentMessage"),"Please add your classes under the Classes menu before registering students.");}
+function makeAdmissionNumber(){const d=new Date();return "AHS/"+d.getFullYear()+"/"+d.getTime().toString().slice(-8)+Math.floor(Math.random()*90+10);}
+function studentPayloadFromForm(){return {first_name:document.getElementById("firstName").value.trim(),middle_name:document.getElementById("middleName").value.trim()||null,last_name:document.getElementById("lastName").value.trim(),gender:document.getElementById("gender").value,date_of_birth:document.getElementById("dob").value||null,class_id:document.getElementById("studentClass").value,admission_date:document.getElementById("admissionDate").value,address:document.getElementById("studentAddress").value.trim()||null,status:document.getElementById("studentStatus").value};}
+function resetStudentForm(){document.getElementById("studentForm").reset();document.getElementById("studentId").value="";document.getElementById("saveStudentButton").textContent="Register Student";document.getElementById("cancelStudentEdit").classList.add("hidden");document.getElementById("admissionDate").value=new Date().toISOString().slice(0,10);}
+document.getElementById("studentForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("saveStudentButton");b.disabled=true;try{const payload=studentPayloadFromForm();if(!payload.class_id)throw Error("Select a class first.");const id=document.getElementById("studentId").value;let result;if(id)result=await db.from("students").update(payload).eq("id",id);else result=await db.from("students").insert({...payload,admission_number:makeAdmissionNumber()});if(result.error)throw result.error;showMessage(document.getElementById("studentMessage"),id?"Student record updated.":"Student registered successfully.","success");resetStudentForm();await loadAdminStats();}catch(err){showMessage(document.getElementById("studentMessage"),err.message||"Could not save student.");}finally{b.disabled=false;}});
+document.getElementById("cancelStudentEdit").onclick=()=>{resetStudentForm();document.getElementById("studentMessage").textContent="";};
+function downloadTemplate(kind){const headers=["first_name","middle_name","last_name","gender","date_of_birth","class_name","admission_date","address","status"];const sample=["Aisha","Umar","Abdullahi","Female","2017-05-12","Primary 1","2026-09-15","Birnin Kebbi","active"];if(kind==="csv"){const csv=[headers.join(","),sample.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")].join("\r\n");const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});downloadBlob(blob,"abu-huraira-students-template.csv");}else{const ws=XLSX.utils.aoa_to_sheet([headers,sample]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Students");XLSX.writeFile(wb,"abu-huraira-students-template.xlsx");}}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+document.getElementById("downloadExcelTemplate").onclick=()=>downloadTemplate("xlsx");document.getElementById("downloadCsvTemplate").onclick=()=>downloadTemplate("csv");
+function norm(v){return String(v??"").trim();}function normKey(v){return norm(v).toLowerCase().replace(/[ _-]+/g,"_");}
+function parseDate(v){if(!v)return null;if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);if(typeof v==="number"&&window.XLSX?.SSF){const p=XLSX.SSF.parse_date_code(v);if(p)return [p.y,String(p.m).padStart(2,"0"),String(p.d).padStart(2,"0")].join("-");}const s=norm(v);if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(s)){const [y,m,d]=s.split("-");return `${y}-${m.padStart(2,"0")}-${d.padStart(2,"0")}`;}if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)){const [d,m,y]=s.split("/");return `${y}-${m.padStart(2,"0")}-${d.padStart(2,"0")}`;}return null;}
+function validateImportRow(raw,index){const r={};for(const k of Object.keys(raw))r[normKey(k)]=raw[k];const first=norm(r.first_name||r.firstname),middle=norm(r.middle_name||r.middlename),last=norm(r.last_name||r.lastname),gender=norm(r.gender),className=norm(r.class_name||r.class||r.classname);const admissionDate=parseDate(r.admission_date||r.admissiondate);const dob=parseDate(r.date_of_birth||r.dob||r.dateofbirth);const classItem=classesCache.find(c=>c.class_name.trim().toLowerCase()===className.toLowerCase());const errors=[];if(!first)errors.push("First name missing");if(!last)errors.push("Last name missing");if(!["male","female"].includes(gender.toLowerCase()))errors.push("Gender must be Male or Female");if(!className)errors.push("Class missing");else if(!classItem)errors.push("Class not found: "+className);if(!admissionDate)errors.push("Admission date missing/invalid");if(r.status&&!['active','inactive'].includes(norm(r.status).toLowerCase()))errors.push("Status must be active or inactive");return {row:index+2,first,middle,last,gender:gender?gender[0].toUpperCase()+gender.slice(1).toLowerCase():"",dob,className,admissionDate,address:norm(r.address)||null,status:norm(r.status).toLowerCase()||"active",class_id:classItem?.id||null,errors};}
+document.getElementById("studentFile").addEventListener("change",async e=>{pendingImport=[];document.getElementById("previewArea").classList.add("hidden");document.getElementById("importStudentsButton").disabled=true;const file=e.target.files[0];if(!file)return;try{if(!classesCache.length)await loadStudentClasses();if(!classesCache.length)throw Error("Add classes before importing students.");const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:"array",cellDates:true});const sheet=wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(sheet,{defval:""});if(!rows.length)throw Error("The selected file has no student rows.");pendingImport=rows.map((r,i)=>validateImportRow(r,i));renderPreview();showMessage(document.getElementById("bulkMessage"),"File read successfully. Review the preview before importing.","success");}catch(err){showMessage(document.getElementById("bulkMessage"),err.message);}});
+function renderPreview(){const body=document.getElementById("previewBody");body.replaceChildren();let valid=0;pendingImport.forEach(x=>{if(!x.errors.length)valid++;const tr=body.insertRow();[x.row,[x.first,x.middle,x.last].filter(Boolean).join(" "),x.gender,x.className,x.admissionDate,x.errors.length?"Invalid: "+x.errors.join("; "):x.status].forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;if(x.errors.length)td.className="preview-bad";});});document.getElementById("previewCount").textContent=valid+" valid / "+(pendingImport.length-valid)+" invalid / "+pendingImport.length+" total";document.getElementById("previewArea").classList.remove("hidden");document.getElementById("importStudentsButton").disabled=valid===0;}
+document.getElementById("importStudentsButton").onclick=async()=>{const valid=pendingImport.filter(x=>!x.errors.length);if(!valid.length)return;const b=document.getElementById("importStudentsButton");if(!confirm("Import "+valid.length+" valid student records now?"))return;b.disabled=true;b.textContent="Importing...";try{const records=valid.map(x=>({admission_number:makeAdmissionNumber(),first_name:x.first,middle_name:x.middle||null,last_name:x.last,gender:x.gender,date_of_birth:x.dob,class_id:x.class_id,admission_date:x.admissionDate,address:x.address,status:x.status}));const {data,error}=await db.from("students").insert(records).select("id");if(error)throw error;showMessage(document.getElementById("bulkMessage"),"Successfully imported "+(data?.length??records.length)+" students. Invalid rows were skipped.","success");pendingImport=[];document.getElementById("studentFile").value="";document.getElementById("previewArea").classList.add("hidden");await loadAdminStats();}catch(err){showMessage(document.getElementById("bulkMessage"),"Import failed: "+err.message+" No records were confirmed as imported. Check the data and try again.");}finally{b.disabled=false;b.textContent="Import Valid Students";}};
+document.getElementById("clearPreviewButton").onclick=()=>{pendingImport=[];document.getElementById("studentFile").value="";document.getElementById("previewArea").classList.add("hidden");document.getElementById("bulkMessage").textContent="";};
+async function loadStudents(){const body=document.getElementById("studentsTableBody");body.innerHTML="<tr><td colspan='6'>Loading students...</td></tr>";const term=norm(document.getElementById("studentSearch").value);let q=db.from("students").select("id,admission_number,first_name,middle_name,last_name,gender,status,class_id,classes(class_name)").order("created_at",{ascending:false}).limit(300);if(term)q=q.or(`admission_number.ilike.%${term}%,first_name.ilike.%${term}%,middle_name.ilike.%${term}%,last_name.ilike.%${term}%`);const {data,error}=await q;body.replaceChildren();if(error){const r=body.insertRow();const c=r.insertCell();c.colSpan=6;c.textContent="Could not load students: "+error.message;return;}if(!data?.length){const r=body.insertRow();const c=r.insertCell();c.colSpan=6;c.textContent="No student records found.";return;}data.forEach(s=>{const r=body.insertRow();[s.admission_number||"—",[s.first_name,s.middle_name,s.last_name].filter(Boolean).join(" "),s.gender||"—",s.classes?.class_name||"—",s.status||"—"].forEach(v=>r.insertCell().textContent=v);const c=r.insertCell();const e=document.createElement("button");e.className="action-btn";e.textContent="Edit";e.onclick=()=>editStudent(s);const d=document.createElement("button");d.className="action-btn delete-btn";d.textContent="Delete";d.onclick=()=>deleteStudent(s);c.append(e,d);});}
+async function editStudent(s){await loadStudentClasses();document.getElementById("studentId").value=s.id;document.getElementById("firstName").value=s.first_name||"";document.getElementById("middleName").value=s.middle_name||"";document.getElementById("lastName").value=s.last_name||"";document.getElementById("gender").value=s.gender||"";document.getElementById("dob").value=s.date_of_birth||"";document.getElementById("studentClass").value=s.class_id||"";document.getElementById("admissionDate").value=s.admission_date||"";document.getElementById("studentStatus").value=s.status||"active";document.getElementById("saveStudentButton").textContent="Save Student Changes";document.getElementById("cancelStudentEdit").classList.remove("hidden");setStudentTab("singleTab");}
+async function deleteStudent(s){if(!confirm("Delete student "+[s.first_name,s.last_name].join(" ")+"? This cannot be undone."))return;const {error}=await db.from("students").delete().eq("id",s.id);if(error){showMessage(document.getElementById("listMessage"),error.message);return;}showMessage(document.getElementById("listMessage"),"Student deleted.","success");await loadStudents();await loadAdminStats();}
+
+async function loadMasterClassOptions(){const sel=document.getElementById("masterClass");const {data,error}=await db.from("classes").select("id,class_name,class_level").order("class_name");if(error){showMessage(document.getElementById("masterMessage"),"Could not load classes: "+error.message);return;}classesCache=data||[];sel.innerHTML='<option value="">Select class</option>';classesCache.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.class_name;sel.appendChild(o);});}
+document.getElementById("masterScope").onchange=()=>{const scope=document.getElementById("masterScope").value;document.getElementById("masterClassWrap").classList.toggle("hidden",scope!=="class");document.getElementById("masterLevelWrap").classList.toggle("hidden",scope!=="level");document.getElementById("masterPreview").classList.add("hidden");document.getElementById("printMasterList").disabled=true;};
+let masterRows=[];
+document.getElementById("previewMasterList").onclick=async()=>{const scope=document.getElementById("masterScope").value;const classId=document.getElementById("masterClass").value;const level=document.getElementById("masterLevel").value;if(scope==="class"&&!classId){showMessage(document.getElementById("masterMessage"),"Please select a class.");return;}showMessage(document.getElementById("masterMessage"),"Loading student records...","success");let q=db.from("students").select("admission_number,first_name,middle_name,last_name,gender,status,class_id,classes(class_name,class_level)").order("first_name",{ascending:true}).limit(5000);if(scope==="class")q=q.eq("class_id",classId);const {data,error}=await q;if(error){showMessage(document.getElementById("masterMessage"),"Could not load master list: "+error.message);return;}masterRows=(data||[]).filter(s=>scope!=="level"||s.classes?.class_level===level);const title=scope==="school"?"WHOLE SCHOOL STUDENT MASTER LIST":scope==="level"?level.toUpperCase()+" STUDENT MASTER LIST":(classesCache.find(c=>c.id===classId)?.class_name||"CLASS").toUpperCase()+" STUDENT MASTER LIST";document.getElementById("masterHeading").textContent=title;document.getElementById("masterTotal").textContent="Total students: "+masterRows.length;const body=document.getElementById("masterBody");body.replaceChildren();if(!masterRows.length){const r=body.insertRow();const c=r.insertCell();c.colSpan=6;c.textContent="No students found for this selection.";}else masterRows.forEach((s,i)=>{const r=body.insertRow();[i+1,s.admission_number||"—",[s.first_name,s.middle_name,s.last_name].filter(Boolean).join(" "),s.gender||"—",s.classes?.class_name||"—",s.status||"—"].forEach(v=>r.insertCell().textContent=v);});document.getElementById("masterPreview").classList.remove("hidden");document.getElementById("printMasterList").disabled=!masterRows.length;showMessage(document.getElementById("masterMessage"),"Master list ready to print.","success");};
+document.getElementById("printMasterList").onclick=()=>{if(!masterRows.length)return;const heading=document.getElementById("masterHeading").textContent;const rows=masterRows.map((s,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(s.admission_number||"—")}</td><td>${escapeHtml([s.first_name,s.middle_name,s.last_name].filter(Boolean).join(" "))}</td><td>${escapeHtml(s.gender||"—")}</td><td>${escapeHtml(s.classes?.class_name||"—")}</td><td>${escapeHtml(s.status||"—")}</td></tr>`).join("");const w=window.open("","_blank");if(!w){showMessage(document.getElementById("masterMessage"),"Allow pop-ups in your browser to print the master list.");return;}w.document.write(`<!DOCTYPE html><html><head><title>${escapeHtml(heading)}</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111}h2{text-align:center;margin-bottom:5px}.school{text-align:center;font-weight:bold;font-size:18px}.meta{text-align:center;margin:8px 0 20px;font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #333;padding:7px;text-align:left}th{background:#eee}.sign{margin-top:45px;display:flex;justify-content:space-between}@media print{body{padding:0}}</style></head><body><div class="school">ABU HURAIRA NURSERY AND PRIMARY SCHOOL</div><h2>${escapeHtml(heading)}</h2><div class="meta">Total Students: ${masterRows.length} &nbsp; | &nbsp; Printed: ${new Date().toLocaleDateString()}</div><table><thead><tr><th>S/N</th><th>Admission No.</th><th>Student Name</th><th>Gender</th><th>Class</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table><div class="sign"><span>Class Teacher: __________________</span><span>Head Teacher: __________________</span></div><script>window.onload=()=>window.print();<\/script></body></html>`);w.document.close();};
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+document.getElementById("searchStudentsButton").onclick=loadStudents;document.getElementById("studentSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();loadStudents();}});document.getElementById("refreshStudentsButton").onclick=()=>{loadStudentClasses();loadStudents();};
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("loginButton");b.disabled=true;b.textContent="Signing in...";loginMessage.textContent="";try{const {data,error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});if(error)throw error;await openDashboard(data.user);}catch(err){showMessage(loginMessage,err.message);await db.auth.signOut();}finally{b.disabled=false;b.textContent="Sign In";}});
+document.getElementById("logoutButton").onclick=async()=>{const {error}=await db.auth.signOut();if(error){alert(error.message);return;}currentProfile=null;dashboardSection.classList.add("hidden");loginSection.classList.remove("hidden");document.getElementById("loginForm").reset();loginMessage.textContent="";};
+async function checkExistingSession(){const {data,error}=await db.auth.getSession();if(error)return;if(data.session){try{await openDashboard(data.session.user);}catch(err){await db.auth.signOut();showMessage(loginMessage,err.message);}}}
+document.getElementById("admissionDate").value=new Date().toISOString().slice(0,10);checkExistingSession();
+</script></body></html>
