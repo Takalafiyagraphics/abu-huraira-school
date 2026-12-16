@@ -56,7 +56,16 @@ function editClass(x){document.getElementById("classId").value=x.id;document.get
 async function deleteClass(x){if(!confirm("Delete "+x.class_name+"? A class linked to student records cannot be deleted."))return;const {error}=await db.from("classes").delete().eq("id",x.id);if(error){showMessage(document.getElementById("classMessage"),error.message);return;}showMessage(document.getElementById("classMessage"),"Class deleted.","success");await loadClasses();}
 document.getElementById("classForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("saveClassButton");b.disabled=true;const id=document.getElementById("classId").value;try{const payload={class_name:document.getElementById("className").value.trim(),class_level:document.getElementById("classLevel").value};if(!payload.class_name)throw Error("Enter a class name.");const result=id?await db.from("classes").update(payload).eq("id",id):await db.from("classes").insert(payload);if(result.error)throw result.error;showMessage(document.getElementById("classMessage"),id?"Class updated.":"Class added.","success");resetClassForm();await loadClasses();}catch(err){showMessage(document.getElementById("classMessage"),err.message);}finally{b.disabled=false;b.textContent=document.getElementById("classId").value?"Save Changes":"Add Class";}});
 document.getElementById("cancelEditButton").onclick=()=>{resetClassForm();document.getElementById("classMessage").textContent="";};document.getElementById("refreshClassesButton").onclick=loadClasses;
-for(const [id,view] of [["dashboardNav","dashboard"],["classesNav","classes"],["studentsNav","students"],["teachersNav","teachers"]])document.getElementById(id).onclick=()=>showView(view);
+
+for(const [id,view] of [
+  ["dashboardNav","dashboard"],
+  ["classesNav","classes"],
+  ["studentsNav","students"],
+  ["teachersNav","teachers"],
+  ["resultsNav","results"]
+]) {
+  document.getElementById(id).onclick = () => showView(view);
+}
 function setStudentTab(tab){for(const [id,panel] of [["singleTab","singleStudentPanel"],["bulkTab","bulkStudentPanel"],["listTab","studentListPanel"],["masterTab","masterListPanel"]]){document.getElementById(id).classList.toggle("active",id===tab);document.getElementById(panel).classList.toggle("hidden",id!==tab);}if(tab==="listTab")loadStudents();if(tab==="singleTab"||tab==="masterTab")loadStudentClasses();if(tab==="masterTab")loadMasterClassOptions();}
 document.getElementById("singleTab").onclick=()=>setStudentTab("singleTab");document.getElementById("bulkTab").onclick=()=>setStudentTab("bulkTab");document.getElementById("listTab").onclick=()=>setStudentTab("listTab");document.getElementById("masterTab").onclick=()=>setStudentTab("masterTab");
 async function loadStudentClasses(){const sel=document.getElementById("studentClass");const {data,error}=await db.from("classes").select("id,class_name,class_level").order("class_name");if(error){showMessage(document.getElementById("studentMessage"),"Could not load classes: "+error.message);return;}classesCache=data||[];sel.innerHTML='<option value="">Select class</option>';classesCache.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.class_name;sel.appendChild(o);});if(!classesCache.length)showMessage(document.getElementById("studentMessage"),"Please add your classes under the Classes menu before registering students.");}
